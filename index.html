@@ -198,8 +198,12 @@ Search Properties
 	<div class="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
 
 		<div class="fade-up">
-			<h1 class="text-5xl font-bold leading-tight mb-6">
+			<!-- <h1 class="text-5xl font-bold leading-tight mb-6">
 			Find Your Perfect Property
+			</h1>
+			 -->
+			<h1 class="text-3xl md:text-5xl font-bold leading-tight mb-6">
+			  Find Your Perfect Property
 			</h1>
 
 			<p class="text-lg opacity-90 mb-8">
@@ -241,11 +245,10 @@ Search Properties
 
 <div id="propertyGrid" class="grid md:grid-cols-3 gap-10">
 
-
 <!-- PROPERTY SELL -->
 <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden fade-up"
 data-type="sell">
-
+<!-- <div class="grid grid-cols-2 sm:grid-cols-4 text-sm text-gray-600 gap-2"> -->
 <div class="relative overflow-hidden">
 
 <img class="w-full h-60 object-cover transition duration-500"
@@ -536,7 +539,8 @@ PrimeEstate connects buyers, renters, and property owners through a powerful and
 	<!-- CONTACT FORM -->
 	<form class="grid gap-5 bg-white shadow-xl rounded-2xl p-8">
 
-		<input class="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Name" />
+		<!-- <input class="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Name" /> -->
+		<input class="border p-3 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Name" />
 
 		<input class="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Email" />
 
@@ -618,9 +622,9 @@ setInterval(changeHeroImage, 5000);
 
 const mobileMenu = document.getElementById("mobileMenu");
 
-function toggleMenu() {
-  mobileMenu.classList.toggle("hidden");
-}
+// function toggleMenu() {
+//   mobileMenu.classList.toggle("hidden");
+// }
 
 // Close mobile menu when clicking outside
 document.addEventListener("click", function(event) {
