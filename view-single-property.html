@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PrimeEstate | Buy & Rent Properties</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/feather-icons"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+	body{font-family:'Poppins',sans-serif}
+
+	.fade-up{opacity:0;transform:translateY(40px);transition:all .9s}
+	.fade-up.show{opacity:1;transform:translateY(0)}
+
+	.modal{transition:all .35s ease}
+
+	.property-card:hover img{transform:scale(1.05)}
+
+</style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<header class="bg-white shadow fixed w-full z-50">
+	<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+	<!-- Logo -->
+	<div class="text-2xl font-bold text-indigo-600 flex items-center gap-2">
+	<i data-feather="home"></i>
+	PrimeEstate
+	</div>
+
+	<!-- Desktop Menu -->
+	<nav class="hidden md:flex gap-8 font-medium items-center">
+
+	<a href="house-hint1.html#" class="hover:text-indigo-600 flex items-center gap-2">
+	<i data-feather="home"></i>
+	Home
+	</a>
+
+	<a href="house-hint1.html#properties" class="hover:text-indigo-600 flex items-center gap-2">
+	<i data-feather="grid"></i>
+	Properties
+	</a>
+
+	<a href="house-hint1.html#about" class="hover:text-indigo-600 flex items-center gap-2">
+	<i data-feather="info"></i>
+	About
+	</a>
+
+	<a href="house-hint1.html#contact" class="hover:text-indigo-600 flex items-center gap-2">
+	<i data-feather="mail"></i>
+	Contact
+	</a>
+<!-- 
+	<button onclick="openSearch()" class="text-indigo-600 font-semibold flex items-center gap-2">
+	<i data-feather="search"></i>
+	Search
+	</button> -->
+
+	</nav>
+
+	<!-- Right Side -->
+	<div class="flex items-center gap-4">
+<!-- 
+	<button class="hidden md:flex items-center gap-2 bg-indigo-600 text-white px-5 py-2 rounded-xl hover:bg-indigo-700" onclick="window.location.href='login.html'">
+	<i data-feather="user"></i>
+	Account
+	</button> -->
+
+	<!-- Mobile Menu Button -->
+	<button onclick="toggleMenu()" class="md:hidden text-3xl">
+	<i data-feather="menu"></i>
+	</button>
+
+	</div>
+
+	</div>
+
+	<!-- MOBILE MENU -->
+	<div id="mobileMenu" class="hidden md:hidden bg-white border-t fixed inset-x-0 top-16 z-40">
+
+	  <div class="flex flex-col px-6 py-4 space-y-4 font-medium bg-white shadow-lg rounded-b-2xl">
+	    <a href="#home" class="hover:text-indigo-600 flex items-center gap-2">
+	      <i data-feather="home"></i> Home
+	    </a>
+	    <a href="#properties" class="hover:text-indigo-600 flex items-center gap-2">
+	      <i data-feather="grid"></i> Properties
+	    </a>
+	    <a href="#about" class="hover:text-indigo-600 flex items-center gap-2">
+	      <i data-feather="info"></i> About
+	    </a>
+	    <a href="#contact" class="hover:text-indigo-600 flex items-center gap-2">
+	      <i data-feather="mail"></i> Contact
+	    </a>
+	    <button onclick="openSearch()" class="text-indigo-600 font-semibold text-left flex items-center gap-2">
+	      <i data-feather="search"></i> Search
+	    </button>
+	    <button class="flex items-center gap-2 bg-indigo-600 text-white px-5 py-2 rounded-xl hover:bg-indigo-700 w-full">
+	      <i data-feather="user"></i> Account
+	    </button>
+	  </div>
+
+	</div>
+
+</header>
+
+<section class="max-w-7xl mx-auto px-6 py-24">
+
+	<div class="grid lg:grid-cols-3 gap-12">
+
+	<!-- LEFT CONTENT -->
+	<div class="lg:col-span-2">
+
+	<!-- IMAGE GALLERY -->
+	<div class="mb-6">
+
+	<div class="rounded-2xl overflow-hidden shadow-lg">
+	<img id="mainImage"
+	src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+	class="w-full h-[420px] object-cover">
+	</div>
+
+	<div class="grid grid-cols-4 gap-3 mt-4">
+
+	<img onclick="changeImage(this)"
+	src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+	class="cursor-pointer rounded-lg h-24 object-cover">
+
+	<img onclick="changeImage(this)"
+	src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
+	class="cursor-pointer rounded-lg h-24 object-cover">
+
+	<img onclick="changeImage(this)"
+	src="https://images.unsplash.com/photo-1568605114967-8130f3a36994"
+	class="cursor-pointer rounded-lg h-24 object-cover">
+
+	<img onclick="changeImage(this)"
+	src="https://images.unsplash.com/photo-1570129477492-45c003edd2be"
+	class="cursor-pointer rounded-lg h-24 object-cover">
+
+	</div>
+
+	</div>
+
+	<!-- PROPERTY TITLE -->
+	<div class="flex justify-between items-start mb-4">
+
+	<div>
+	<h1 class="text-3xl font-bold mb-1">
+	Luxury Modern Villa
+	</h1>
+
+	<p class="text-gray-500 flex items-center gap-2">
+	<i data-feather="map-pin"></i>
+	Kigali, Rwanda
+	</p>
+	</div>
+
+	<span class="bg-green-500 text-white px-4 py-1 rounded-lg text-sm">
+	For Sale
+	</span>
+
+	</div>
+
+	<p class="text-indigo-600 text-2xl font-bold mb-8">
+	$1,200,000
+	</p>
+
+	<!-- PROPERTY FEATURES -->
+	<div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+
+	<div class="flex items-center gap-2">
+	<i data-feather="bed"></i>
+	<span>6 Bedrooms</span>
+	</div>
+
+	<div class="flex items-center gap-2">
+	<i data-feather="droplet"></i>
+	<span>5 Bathrooms</span>
+	</div>
+
+	<div class="flex items-center gap-2">
+	<i data-feather="truck"></i>
+	<span>2 Garage</span>
+	</div>
+
+	<div class="flex items-center gap-2">
+	<i data-feather="maximize"></i>
+	<span>450 m²</span>
+	</div>
+
+	</div>
+
+	<!-- DESCRIPTION -->
+	<h3 class="text-xl font-semibold mb-4">
+	Property Description
+	</h3>
+
+	<p class="text-gray-600 leading-relaxed mb-10">
+
+	This luxurious villa offers spacious living spaces with modern
+	architecture and premium finishes. Located in one of the best
+	neighborhoods in Kigali, the property includes a large garden,
+	private swimming pool, and secure parking.
+
+	Perfect for families looking for comfort and luxury lifestyle.
+
+	</p>
+
+	<!-- PROPERTY DETAILS -->
+	<h3 class="text-xl font-semibold mb-4">
+	Property Details
+	</h3>
+
+	<div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-sm text-gray-700">
+
+	<div>Property Type: Villa</div>
+	<div>Year Built: 2022</div>
+	<div>Floors: 3</div>
+	<div>Parking: 3 Cars</div>
+	<div>Internet: Available</div>
+	<div>Security: 24/7</div>
+
+	</div>
+
+	<!-- MAP -->
+	<!-- <h3 class="text-xl font-semibold mt-10 mb-4">
+	Location
+	</h3> -->
+
+	<!-- <div class="rounded-xl overflow-hidden shadow">
+
+	<iframe
+	class="w-full h-80"
+	src="https://maps.google.com/maps?q=kigali&t=&z=13&ie=UTF8&iwloc=&output=embed">
+	</iframe>
+
+	</div> -->
+
+	</div>
+
+
+	<!-- RIGHT SIDEBAR -->
+	<div>
+
+	<div class="bg-white shadow-xl rounded-2xl p-6 sticky top-28">
+
+	<h3 class="text-xl font-semibold mb-6">
+	Contact Agent
+	</h3>
+
+	<div class="flex items-center gap-4 mb-4">
+
+	<img
+	src="./images/profile.png"
+	class="w-12 h-12 rounded-full">
+
+	<div>
+	<p class="font-semibold">John Doe</p>
+	<p class="text-sm text-gray-500">Real Estate Agent</p>
+	</div>
+
+	</div>
+
+	<div class="space-y-3 text-sm mb-6">
+
+	<p class="flex items-center gap-2">
+	<i data-feather="phone"></i>
+	+250 788 000 000
+	</p>
+
+	<p class="flex items-center gap-2">
+	<i data-feather="mail"></i>
+	agent@primeestate.com
+	</p>
+
+	</div>
+
+	<button class="w-full bg-indigo-600 text-white py-3 rounded-xl hover:bg-indigo-700">
+	Send Message
+	</button>
+
+	<button class="w-full border mt-3 py-3 rounded-xl hover:bg-gray-100">
+	WhatsApp Agent
+	</button>
+
+	</div>
+
+	</div>
+
+	</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-10">
+
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+
+<div>
+<h3 class="text-xl font-semibold text-white mb-4">PrimeEstate</h3>
+<p class="text-gray-400">The modern platform to buy, sell, and rent premium properties worldwide.</p>
+</div>
+
+<div>
+<h4 class="text-white font-semibold mb-4">Company</h4>
+<ul class="space-y-2">
+<li>About</li>
+<li>Careers</li>
+<li>Blog</li>
+</ul>
+</div>
+
+<div>
+<h4 class="text-white font-semibold mb-4">Services</h4>
+<ul class="space-y-2">
+<li>Buy Property</li>
+<li>Sell Property</li>
+<li>Rent Property</li>
+</ul>
+</div>
+
+<div>
+<h4 class="text-white font-semibold mb-4">Contact</h4>
+<ul class="space-y-2">
+<li>Email: support@primeestate.com</li>
+<li>Phone: +250 700 000 000</li>
+<li>Kigali, Rwanda</li>
+</ul>
+</div>
+
+</div>
+
+<p class="text-center text-gray-500 mt-12">© 2026 PrimeEstate. All rights reserved.</p>
+
+</footer>
+
+<script>
+
+	function changeImage(img){
+
+		document.getElementById("mainImage").src = img.src
+
+	}
+
+	feather.replace()
+
+</script>
+
+</body>
+</html>

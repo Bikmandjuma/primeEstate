@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PrimeEstate | Buy & Rent Properties</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/feather-icons"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+	body{font-family:'Poppins',sans-serif}
+
+	.fade-up{opacity:0;transform:translateY(40px);transition:all .9s}
+	.fade-up.show{opacity:1;transform:translateY(0)}
+
+	.modal{transition:all .35s ease}
+
+	.property-card:hover img{transform:scale(1.05)}
+
+</style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<header class="bg-white shadow fixed w-full z-50">
+	<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+	<!-- Logo -->
+	<div class="text-2xl font-bold text-indigo-600 flex items-center gap-2">
+	<i data-feather="home"></i>
+	PrimeEstate
+	</div>
+
+	<!-- Desktop Menu -->
+	<nav class="hidden md:flex gap-8 font-medium items-center">
+
+	<a href="#" class="hover:text-indigo-600 flex items-center gap-2">
+	<i data-feather="home"></i>
+	Home
+	</a>
+
+	<a href="#properties" class="hover:text-indigo-600 flex items-center gap-2">
+	<i data-feather="grid"></i>
+	Properties
+	</a>
+
+	<a href="#about" class="hover:text-indigo-600 flex items-center gap-2">
+	<i data-feather="info"></i>
+	About
+	</a>
+
+	<a href="#contact" class="hover:text-indigo-600 flex items-center gap-2">
+	<i data-feather="mail"></i>
+	Contact
+	</a>
+
+	<button onclick="openSearch()" class="text-indigo-600 font-semibold flex items-center gap-2">
+	<i data-feather="search"></i>
+	Search
+	</button>
+
+	</nav>
+
+	<!-- Right Side -->
+	<div class="flex items-center gap-4">
+
+	<button class="hidden md:flex items-center gap-2 bg-indigo-600 text-white px-5 py-2 rounded-xl hover:bg-indigo-700" onclick="window.location.href='login.html'">
+	<i data-feather="user"></i>
+	Account
+	</button>
+
+	<!-- Mobile Menu Button -->
+	<button onclick="toggleMenu()" class="md:hidden text-3xl">
+	<i data-feather="menu"></i>
+	</button>
+
+	</div>
+
+	</div>
+
+	<!-- MOBILE MENU -->
+	<div id="mobileMenu" class="hidden md:hidden bg-white border-t fixed inset-x-0 top-16 z-40">
+
+	  <div class="flex flex-col px-6 py-4 space-y-4 font-medium bg-white shadow-lg rounded-b-2xl">
+	    <a href="#" class="hover:text-indigo-600 flex items-center gap-2">
+	      <i data-feather="home"></i> Home
+	    </a>
+	    <a href="#properties" class="hover:text-indigo-600 flex items-center gap-2">
+	      <i data-feather="grid"></i> Properties
+	    </a>
+	    <a href="#about" class="hover:text-indigo-600 flex items-center gap-2">
+	      <i data-feather="info"></i> About
+	    </a>
+	    <a href="#contact" class="hover:text-indigo-600 flex items-center gap-2">
+	      <i data-feather="mail"></i> Contact
+	    </a>
+	    <button onclick="openSearch()" class="text-indigo-600 font-semibold text-left flex items-center gap-2">
+	      <i data-feather="search"></i> Search
+	    </button>
+	    <button class="flex items-center gap-2 bg-indigo-600 text-white px-5 py-2 rounded-xl hover:bg-indigo-700 w-full">
+	      <i data-feather="user"></i> Account
+	    </button>
+	  </div>
+
+	</div>
+
+</header>
+
+<!-- SEARCH MODAL -->
+<div id="searchModal" class="modal fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+
+<div class="bg-white rounded-2xl w-full max-w-3xl p-8 relative">
+
+<button onclick="closeSearch()" class="absolute right-5 top-4 text-2xl">✕</button>
+
+<h2 class="text-2xl font-bold mb-6">Search Properties</h2>
+
+<div class="grid md:grid-cols-4 gap-4">
+
+<input class="border p-3 rounded-lg" placeholder="Location" />
+
+<select class="border p-3 rounded-lg">
+<option>Buy</option>
+<option>Rent</option>
+</select>
+
+<select class="border p-3 rounded-lg">
+<option>Bedrooms</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4+</option>
+</select>
+
+<select class="border p-3 rounded-lg">
+<option>Bathrooms</option>
+<option>1</option>
+<option>2</option>
+<option>3+</option>
+</select>
+
+</div>
+
+<button class="mt-6 bg-indigo-600 text-white px-8 py-3 rounded-xl">Search Property</button>
+
+</div>
+
+</div>
+
+
+<!-- HERO -->
+<!-- <section class="h-screen bg-gradient-to-r from-indigo-700 to-purple-700 flex items-center text-white">
+
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+
+<div class="fade-up">
+<h1 class="text-5xl font-bold leading-tight mb-6">
+Find Your Perfect Property
+</h1>
+
+<p class="text-lg opacity-90 mb-8">
+Buy, rent, and sell luxury properties with the most modern real estate platform.
+</p>
+
+<button onclick="openSearch()" class="bg-white text-indigo-600 px-8 py-3 rounded-xl font-semibold shadow-lg">
+Search Properties
+</button>
+</div>
+
+<img class="rounded-2xl shadow-2xl fade-up" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" />
+
+</div>
+
+</section>
+ -->
+ <!-- HERO -->
+<section class="relative h-screen flex items-center text-white overflow-hidden">
+
+	<!-- Background Carousel -->
+	<div id="heroCarousel" class="absolute inset-0">
+
+		<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+		class="carousel-img absolute w-full h-full object-cover transition-opacity duration-1000 opacity-100">
+
+		<img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994"
+		class="carousel-img absolute w-full h-full object-cover transition-opacity duration-1000 opacity-0">
+
+		<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
+		class="carousel-img absolute w-full h-full object-cover transition-opacity duration-1000 opacity-0">
+
+	</div>
+
+	<!-- Overlay -->
+	<div class="absolute inset-0 bg-black/50"></div>
+
+	<!-- Content -->
+	<div class="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+
+		<div class="fade-up">
+			<h1 class="text-5xl font-bold leading-tight mb-6">
+			Find Your Perfect Property
+			</h1>
+
+			<p class="text-lg opacity-90 mb-8">
+			Buy, rent, and sell luxury properties with the most modern real estate platform.
+			</p>
+
+			<button onclick="openSearch()"
+			class="bg-white text-indigo-600 px-8 py-3 rounded-xl font-semibold shadow-lg hover:bg-gray-200">
+			Search Properties
+			</button>
+		</div>
+
+	</div>
+
+</section>
+<!-- PROPERTIES -->
+<section id="properties" class="py-24 max-w-7xl mx-auto px-6">
+
+<h2 class="text-4xl font-bold text-center mb-10">Featured Properties</h2>
+
+<div class="flex justify-center mb-12 gap-4">
+
+	<button onclick="filterProperties('all', this)" 
+	class="tab-btn bg-indigo-600 text-white px-6 py-2 rounded-full">
+	All
+	</button>
+
+	<button onclick="filterProperties('sell', this)" 
+	class="tab-btn bg-gray-200 px-6 py-2 rounded-full">
+	For Sale
+	</button>
+
+	<button onclick="filterProperties('rent', this)" 
+	class="tab-btn bg-gray-200 px-6 py-2 rounded-full">
+	For Rent
+	</button>
+
+</div>
+
+<div id="propertyGrid" class="grid md:grid-cols-3 gap-10">
+
+
+<!-- PROPERTY SELL -->
+<div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden fade-up"
+data-type="sell">
+
+<div class="relative overflow-hidden">
+
+<img class="w-full h-60 object-cover transition duration-500"
+src="https://images.unsplash.com/photo-1568605114967-8130f3a36994"/>
+
+<span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 text-sm rounded">
+For Sale
+</span>
+
+</div>
+
+<div class="p-6">
+
+<h3 class="text-xl font-semibold">Luxury Family House</h3>
+<p class="text-gray-500 mb-4">Kigali, Rwanda</p>
+
+<p class="text-indigo-600 font-bold text-lg mb-4">$420,000</p>
+
+<div class="grid grid-cols-4 text-sm text-gray-600 gap-2">
+<span>🛏 4 Beds</span>
+<span>🛁 3 Baths</span>
+<span>🚽 3 WC</span>
+<span>🚗 2 Garage</span>
+</div>
+
+<button class="mt-5 w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">
+View Details
+</button>
+
+</div>
+</div>
+
+
+<!-- PROPERTY RENT -->
+<div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden fade-up"
+data-type="rent">
+
+<div class="relative overflow-hidden">
+
+<img class="w-full h-60 object-cover transition duration-500"
+src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c"/>
+
+<span class="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 text-sm rounded">
+For Rent
+</span>
+
+</div>
+
+<div class="p-6">
+
+<h3 class="text-xl font-semibold">Modern Apartment</h3>
+<p class="text-gray-500 mb-4">Dubai Marina</p>
+
+<p class="text-indigo-600 font-bold text-lg mb-4">$2,200 / month</p>
+
+<div class="grid grid-cols-4 text-sm text-gray-600 gap-2">
+<span>🛏 2 Beds</span>
+<span>🛁 2 Baths</span>
+<span>🚽 2 WC</span>
+<span>🚗 1 Garage</span>
+</div>
+
+<button class="mt-5 w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">
+View Details
+</button>
+
+</div>
+</div>
+
+
+<!-- PROPERTY SELL -->
+<div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden fade-up"
+data-type="sell">
+
+<div class="relative overflow-hidden">
+
+<img class="w-full h-60 object-cover transition duration-500"
+src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"/>
+
+<span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 text-sm rounded">
+For Sale
+</span>
+
+</div>
+
+<div class="p-6">
+
+<h3 class="text-xl font-semibold">Luxury Modern Villa</h3>
+<p class="text-gray-500 mb-4">Los Angeles</p>
+
+<p class="text-indigo-600 font-bold text-lg mb-4">$1,200,000</p>
+
+<div class="grid grid-cols-4 text-sm text-gray-600 gap-2">
+<span>🛏 6 Beds</span>
+<span>🛁 5 Baths</span>
+<span>🚽 5 WC</span>
+<span>🚗 3 Garage</span>
+</div>
+
+<button onclick="window.location.href='view-single-property.html'" class="mt-5 w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">
+View Details
+</button>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- Feather Icons Property Types Section -->
+<section class="py-20 bg-gray-50" style="margin-top: -100px;">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section Header -->
+    <div class="text-center mx-auto mb-12 max-w-xl">
+      <h1 class="text-4xl font-bold mb-4">Property Types</h1>
+      <p class="text-gray-600">Explore different types of properties available for buying or renting. Find your perfect home or investment easily.</p>
+    </div>
+
+    <!-- Property Types Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+
+      <!-- Apartment -->
+      <a href="#" class="bg-white rounded-2xl shadow hover:shadow-xl transform hover:-translate-y-2 transition p-6 text-center">
+        <div class="flex justify-center mb-4 text-indigo-600">
+          <i data-feather="home" class="w-12 h-12"></i>
+        </div>
+        <h6 class="font-semibold mb-1">Apartment</h6>
+        <span class="text-gray-500 text-sm">123 Properties</span>
+      </a>
+
+      <!-- Villa -->
+      <a href="#" class="bg-white rounded-2xl shadow hover:shadow-xl transform hover:-translate-y-2 transition p-6 text-center">
+        <div class="flex justify-center mb-4 text-green-500">
+          <i data-feather="layers" class="w-12 h-12"></i>
+        </div>
+        <h6 class="font-semibold mb-1">Villa</h6>
+        <span class="text-gray-500 text-sm">123 Properties</span>
+      </a>
+
+      <!-- Home -->
+      <a href="#" class="bg-white rounded-2xl shadow hover:shadow-xl transform hover:-translate-y-2 transition p-6 text-center">
+        <div class="flex justify-center mb-4 text-yellow-500">
+          <i data-feather="home" class="w-12 h-12"></i>
+        </div>
+        <h6 class="font-semibold mb-1">Home</h6>
+        <span class="text-gray-500 text-sm">123 Properties</span>
+      </a>
+
+      <!-- Office -->
+      <a href="#" class="bg-white rounded-2xl shadow hover:shadow-xl transform hover:-translate-y-2 transition p-6 text-center">
+        <div class="flex justify-center mb-4 text-red-500">
+          <i data-feather="briefcase" class="w-12 h-12"></i>
+        </div>
+        <h6 class="font-semibold mb-1">Office</h6>
+        <span class="text-gray-500 text-sm">123 Properties</span>
+      </a>
+
+      <!-- Building -->
+      <a href="#" class="bg-white rounded-2xl shadow hover:shadow-xl transform hover:-translate-y-2 transition p-6 text-center">
+        <div class="flex justify-center mb-4 text-purple-500">
+          <i data-feather="layers" class="w-12 h-12"></i>
+        </div>
+        <h6 class="font-semibold mb-1">Building</h6>
+        <span class="text-gray-500 text-sm">123 Properties</span>
+      </a>
+
+      <!-- Townhouse -->
+      <a href="#" class="bg-white rounded-2xl shadow hover:shadow-xl transform hover:-translate-y-2 transition p-6 text-center">
+        <div class="flex justify-center mb-4 text-pink-500">
+          <i data-feather="map-pin" class="w-12 h-12"></i>
+        </div>
+        <h6 class="font-semibold mb-1">Townhouse</h6>
+        <span class="text-gray-500 text-sm">123 Properties</span>
+      </a>
+
+      <!-- Shop -->
+      <a href="#" class="bg-white rounded-2xl shadow hover:shadow-xl transform hover:-translate-y-2 transition p-6 text-center">
+        <div class="flex justify-center mb-4 text-indigo-500">
+          <i data-feather="shopping-bag" class="w-12 h-12"></i>
+        </div>
+        <h6 class="font-semibold mb-1">Shop</h6>
+        <span class="text-gray-500 text-sm">123 Properties</span>
+      </a>
+
+      <!-- Garage -->
+      <a href="#" class="bg-white rounded-2xl shadow hover:shadow-xl transform hover:-translate-y-2 transition p-6 text-center">
+        <div class="flex justify-center mb-4 text-gray-700">
+          <i data-feather="truck" class="w-12 h-12"></i>
+        </div>
+        <h6 class="font-semibold mb-1">Garage</h6>
+        <span class="text-gray-500 text-sm">123 Properties</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="about" class="py-24 bg-white">
+
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center">
+
+<img class="rounded-2xl shadow-xl fade-up" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa" />
+
+<div class="fade-up">
+
+<h2 class="text-4xl font-bold mb-6">Modern Real Estate Experience</h2>
+
+<p class="text-gray-600 leading-relaxed">
+PrimeEstate connects buyers, renters, and property owners through a powerful and modern real estate platform designed to simplify property discovery and transactions.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+<!-- <section id="contact" class="py-24 max-w-4xl mx-auto px-6 text-center">
+
+<h2 class="text-4xl font-bold mb-10">Contact Us</h2>
+
+<form class="grid gap-5">
+<input class="border p-3 rounded-lg" placeholder="Name" />
+<input class="border p-3 rounded-lg" placeholder="Email" />
+<textarea class="border p-3 rounded-lg" placeholder="Message"></textarea>
+<button class="bg-indigo-600 text-white py-3 rounded-xl">Send Message</button>
+</form>
+
+</section> -->
+<!-- CONTACT -->
+<section id="contact" class="py-24 max-w-7xl mx-auto px-6">
+
+	<h2 class="text-4xl font-bold text-center mb-14">Contact Us</h2>
+
+	<div class="grid md:grid-cols-2 gap-10 items-start">
+
+	<!-- CONTACT CARD -->
+	<div class="bg-white shadow-xl rounded-2xl p-8 space-y-6">
+
+		<h3 class="text-2xl font-semibold mb-4">Get In Touch</h3>
+
+		<div class="flex items-center gap-4">
+		<i data-feather="mail" class="text-indigo-600"></i>
+		<span>info@primeestate.com</span>
+		</div>
+
+		<div class="flex items-center gap-4">
+		<i data-feather="phone" class="text-indigo-600"></i>
+		<span>+250 788 000 000</span>
+		</div>
+
+		<div class="flex items-center gap-4">
+		<i data-feather="message-circle" class="text-indigo-600"></i>
+		<span>WhatsApp: +250 788 000 000</span>
+		</div>
+
+		<hr>
+
+		<h4 class="font-semibold">Follow Us</h4>
+
+		<div class="flex gap-4">
+
+		<a href="#" class="bg-indigo-100 p-3 rounded-lg hover:bg-indigo-200">
+		<i data-feather="facebook"></i>
+		</a>
+
+		<a href="#" class="bg-indigo-100 p-3 rounded-lg hover:bg-indigo-200">
+		<i data-feather="instagram"></i>
+		</a>
+
+		<a href="#" class="bg-indigo-100 p-3 rounded-lg hover:bg-indigo-200">
+		<i data-feather="twitter"></i>
+		</a>
+
+		<a href="#" class="bg-indigo-100 p-3 rounded-lg hover:bg-indigo-200">
+		<i data-feather="linkedin"></i>
+		</a>
+
+		</div>
+
+	</div>
+
+	<!-- CONTACT FORM -->
+	<form class="grid gap-5 bg-white shadow-xl rounded-2xl p-8">
+
+		<input class="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Name" />
+
+		<input class="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Email" />
+
+		<textarea rows="5" class="border p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Message"></textarea>
+
+		<button class="bg-indigo-600 text-white py-3 rounded-xl hover:bg-indigo-700 transition">
+		Send Message
+		</button>
+
+	</form>
+
+	</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-10">
+
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+
+<div>
+<h3 class="text-xl font-semibold text-white mb-4">PrimeEstate</h3>
+<p class="text-gray-400">The modern platform to buy, sell, and rent premium properties worldwide.</p>
+</div>
+
+<div>
+<h4 class="text-white font-semibold mb-4">Company</h4>
+<ul class="space-y-2">
+<li>About</li>
+<li>Careers</li>
+<li>Blog</li>
+</ul>
+</div>
+
+<div>
+<h4 class="text-white font-semibold mb-4">Services</h4>
+<ul class="space-y-2">
+<li>Buy Property</li>
+<li>Sell Property</li>
+<li>Rent Property</li>
+</ul>
+</div>
+
+<div>
+<h4 class="text-white font-semibold mb-4">Contact</h4>
+<ul class="space-y-2">
+<li>Email: support@primeestate.com</li>
+<li>Phone: +250 700 000 000</li>
+<li>Kigali, Rwanda</li>
+</ul>
+</div>
+
+</div>
+
+<p class="text-center text-gray-500 mt-12">© 2026 PrimeEstate. All rights reserved.</p>
+
+</footer>
+
+
+<script>
+
+const images = document.querySelectorAll(".carousel-img");
+let current = 0;
+
+function changeHeroImage(){
+
+	images[current].classList.remove("opacity-100");
+	images[current].classList.add("opacity-0");
+
+	current = (current + 1) % images.length;
+
+	images[current].classList.remove("opacity-0");
+	images[current].classList.add("opacity-100");
+
+}
+
+setInterval(changeHeroImage, 5000);
+
+
+const mobileMenu = document.getElementById("mobileMenu");
+
+function toggleMenu() {
+  mobileMenu.classList.toggle("hidden");
+}
+
+// Close mobile menu when clicking outside
+document.addEventListener("click", function(event) {
+  const isClickInside = mobileMenu.contains(event.target) || event.target.closest('button[onclick="toggleMenu()"]');
+  if (!isClickInside) {
+    mobileMenu.classList.add("hidden");
+  }
+});
+
+function filterProperties(type,button){
+
+	const properties=document.querySelectorAll(".property-card")
+	const tabs=document.querySelectorAll(".tab-btn")
+
+	/* Remove active style from all tabs */
+	tabs.forEach(tab=>{
+	tab.classList.remove("bg-indigo-600","text-white")
+	tab.classList.add("bg-gray-200")
+	})
+
+	/* Activate clicked tab */
+	button.classList.remove("bg-gray-200")
+	button.classList.add("bg-indigo-600","text-white")
+
+	/* Filter properties */
+	properties.forEach(property=>{
+
+	if(type==="all"){
+	property.style.display="block"
+	}
+	else if(property.dataset.type===type){
+	property.style.display="block"
+	}
+	else{
+	property.style.display="none"
+	}
+
+	})
+
+}
+
+function toggleMenu(){
+	const menu=document.getElementById("mobileMenu");
+	menu.classList.toggle("hidden");
+}
+
+function openSearch(){
+document.getElementById('searchModal').classList.remove('hidden')
+document.getElementById('searchModal').classList.add('flex')
+}
+
+function closeSearch(){
+document.getElementById('searchModal').classList.add('hidden')
+}
+
+
+const faders=document.querySelectorAll('.fade-up')
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show')
+}
+})
+})
+
+faders.forEach(el=>observer.observe(el))
+
+feather.replace()
+
+</script>
+
+</body>
+</html>
