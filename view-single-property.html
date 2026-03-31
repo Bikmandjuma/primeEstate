@@ -1,354 +1,672 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PrimeEstate | Buy & Rent Properties</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Luxury Modern Villa — PrimeEstate</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/feather-icons"></script>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-	body{font-family:'Poppins',sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Poppins',sans-serif;background:#f8f7f4;color:#1a1a2e;overflow-x:hidden}
 
-	.fade-up{opacity:0;transform:translateY(40px);transition:all .9s}
-	.fade-up.show{opacity:1;transform:translateY(0)}
+  /* ── Typography ── */
+  .display{font-family:'Playfair Display',serif}
 
-	.modal{transition:all .35s ease}
+  /* ── Hero gallery ── */
+  #heroImg{
+    width:100%;height:60vh;min-height:320px;max-height:580px;
+    object-fit:cover;display:block;
+    transition:opacity .4s ease;
+  }
+  .thumb{
+    width:100%;aspect-ratio:4/3;object-fit:cover;
+    border-radius:10px;cursor:pointer;
+    border:2.5px solid transparent;
+    transition:transform .2s,border-color .2s,opacity .2s;
+    opacity:.75;
+  }
+  .thumb:hover{opacity:1;transform:scale(1.03)}
+  .thumb.active{border-color:#4f46e5;opacity:1}
 
-	.property-card:hover img{transform:scale(1.05)}
+  /* ── Lightbox ── */
+  #lightbox{
+    position:fixed;inset:0;background:rgba(0,0,0,.92);
+    display:none;align-items:center;justify-content:center;
+    z-index:9999;padding:1rem;
+  }
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:90vw;max-height:88vh;border-radius:12px;object-fit:contain}
+  #lightbox button{
+    position:absolute;top:1rem;right:1.25rem;
+    background:rgba(255,255,255,.15);border:none;
+    color:#fff;font-size:1.75rem;cursor:pointer;
+    width:44px;height:44px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
 
+  /* ── Feature chips ── */
+  .chip{
+    display:flex;align-items:center;gap:10px;
+    background:#fff;border:1px solid #e8e4f0;
+    border-radius:12px;padding:.7rem 1rem;
+    font-size:.875rem;font-weight:500;
+    box-shadow:0 1px 4px rgba(79,70,229,.06);
+  }
+  .chip svg{color:#4f46e5;flex-shrink:0}
+
+  /* ── Section divider ── */
+  .sec-title{
+    font-family:'Playfair Display',serif;
+    font-size:1.35rem;font-weight:700;
+    color:#1a1a2e;margin-bottom:1rem;
+    padding-bottom:.5rem;
+    border-bottom:2px solid #ede9fe;
+  }
+
+  /* ── Details table ── */
+  .detail-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:.65rem 0;border-bottom:1px solid #f0edf8;
+    font-size:.875rem;
+  }
+  .detail-row:last-child{border-bottom:none}
+  .detail-label{color:#6b7280;font-weight:400}
+  .detail-val{font-weight:600;color:#1a1a2e}
+
+  /* ── Amenity badges ── */
+  .amenity{
+    display:flex;flex-direction:column;align-items:center;gap:.4rem;
+    background:#fff;border:1px solid #e8e4f0;
+    border-radius:14px;padding:1rem .75rem;
+    font-size:.75rem;font-weight:500;text-align:center;
+    box-shadow:0 1px 4px rgba(0,0,0,.04);
+    transition:transform .15s,box-shadow .15s;
+  }
+  .amenity:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(79,70,229,.1)}
+  .amenity svg{color:#4f46e5}
+
+  /* ── Agent card ── */
+  .agent-card{
+    background:#fff;border-radius:20px;
+    border:1px solid #e8e4f0;
+    box-shadow:0 4px 24px rgba(79,70,229,.08);
+    padding:1.5rem;
+    position:sticky;top:90px;
+  }
+  .agent-avatar{
+    width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:1.2rem;
+    flex-shrink:0;
+  }
+  .btn-primary{
+    width:100%;background:#4f46e5;color:#fff;
+    border:none;border-radius:12px;padding:.875rem;
+    font-size:.9rem;font-weight:600;cursor:pointer;
+    transition:background .2s,transform .1s;
+    font-family:'Poppins',sans-serif;
+  }
+  .btn-primary:hover{background:#4338ca}
+  .btn-primary:active{transform:scale(.98)}
+  .btn-outline{
+    width:100%;background:#fff;color:#25d366;
+    border:1.5px solid #25d366;border-radius:12px;padding:.875rem;
+    font-size:.9rem;font-weight:600;cursor:pointer;
+    transition:background .2s;font-family:'Poppins',sans-serif;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn-outline:hover{background:#f0fff4}
+
+  /* ── Price badge ── */
+  .price-badge{
+    display:inline-flex;align-items:baseline;gap:4px;
+    background:#ede9fe;border-radius:10px;
+    padding:.4rem .9rem;
+  }
+
+  /* ── Status pill ── */
+  .status-pill{
+    display:inline-block;background:#d1fae5;color:#065f46;
+    border-radius:999px;padding:.25rem .85rem;
+    font-size:.75rem;font-weight:600;letter-spacing:.03em;
+  }
+
+  /* ── Back button ── */
+  .back-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    color:#4f46e5;font-size:.875rem;font-weight:500;
+    text-decoration:none;
+    background:#ede9fe;border-radius:8px;padding:.4rem .85rem;
+    transition:background .15s;
+  }
+  .back-btn:hover{background:#ddd6fe}
+
+  /* ── Fade in ── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .fade-in{animation:fadeUp .5s ease both}
+  .fade-in-2{animation:fadeUp .5s .12s ease both}
+  .fade-in-3{animation:fadeUp .5s .24s ease both}
+
+  /* ── Mobile ── */
+  @media(max-width:767px){
+    #heroImg{height:46vw;min-height:220px}
+    .agent-card{position:static}
+  }
+
+  /* ── Header ── */
+  header{background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.07);position:fixed;width:100%;top:0;z-index:100}
+  .header-inner{max-width:1280px;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .logo{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:#4f46e5;display:flex;align-items:center;gap:.4rem;text-decoration:none}
+  nav a{font-size:.875rem;font-weight:500;color:#374151;text-decoration:none;transition:color .15s}
+  nav a:hover{color:#4f46e5}
+  .nav-account{background:#4f46e5;color:#fff;border:none;border-radius:10px;padding:.45rem 1.1rem;font-size:.875rem;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:background .15s}
+  .nav-account:hover{background:#4338ca}
+
+  /* Mobile nav */
+  #mobileNav{display:none;flex-direction:column;gap:.25rem;padding:1rem 1.5rem 1.25rem;border-top:1px solid #f0edf8;background:#fff}
+  #mobileNav a{padding:.6rem .5rem;font-size:.9rem;color:#374151;text-decoration:none;border-radius:8px;font-weight:500}
+  #mobileNav a:hover{color:#4f46e5;background:#f5f3ff}
+  #mobileNav.open{display:flex}
 </style>
 </head>
+<body>
 
-<body class="bg-gray-50 text-gray-800">
+<!-- ══════════ HEADER ══════════ -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      PrimeEstate
+    </a>
 
-<header class="bg-white shadow fixed w-full z-50">
-	<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-7">
+      <a href="index.html">Home</a>
+      <a href="index.html#properties">Properties</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <button class="nav-account" onclick="window.location.href='login.html'">Account</button>
+    </nav>
 
-	<!-- Logo -->
-	<div class="text-2xl font-bold text-indigo-600 flex items-center gap-2">
-	<i data-feather="home"></i>
-	PrimeEstate
-	</div>
-
-	<!-- Desktop Menu -->
-	<nav class="hidden md:flex gap-8 font-medium items-center">
-
-	<a href="house-hint1.html#" class="hover:text-indigo-600 flex items-center gap-2">
-	<i data-feather="home"></i>
-	Home
-	</a>
-
-	<a href="house-hint1.html#properties" class="hover:text-indigo-600 flex items-center gap-2">
-	<i data-feather="grid"></i>
-	Properties
-	</a>
-
-	<a href="house-hint1.html#about" class="hover:text-indigo-600 flex items-center gap-2">
-	<i data-feather="info"></i>
-	About
-	</a>
-
-	<a href="house-hint1.html#contact" class="hover:text-indigo-600 flex items-center gap-2">
-	<i data-feather="mail"></i>
-	Contact
-	</a>
-<!-- 
-	<button onclick="openSearch()" class="text-indigo-600 font-semibold flex items-center gap-2">
-	<i data-feather="search"></i>
-	Search
-	</button> -->
-
-	</nav>
-
-	<!-- Right Side -->
-	<div class="flex items-center gap-4">
-<!-- 
-	<button class="hidden md:flex items-center gap-2 bg-indigo-600 text-white px-5 py-2 rounded-xl hover:bg-indigo-700" onclick="window.location.href='login.html'">
-	<i data-feather="user"></i>
-	Account
-	</button> -->
-
-	<!-- Mobile Menu Button -->
-	<button onclick="toggleMenu()" class="md:hidden text-3xl">
-	<i data-feather="menu"></i>
-	</button>
-
-	</div>
-
-	</div>
-
-	<!-- MOBILE MENU -->
-	<div id="mobileMenu" class="hidden md:hidden bg-white border-t fixed inset-x-0 top-16 z-40">
-
-	  <div class="flex flex-col px-6 py-4 space-y-4 font-medium bg-white shadow-lg rounded-b-2xl">
-	    <a href="#home" class="hover:text-indigo-600 flex items-center gap-2">
-	      <i data-feather="home"></i> Home
-	    </a>
-	    <a href="#properties" class="hover:text-indigo-600 flex items-center gap-2">
-	      <i data-feather="grid"></i> Properties
-	    </a>
-	    <a href="#about" class="hover:text-indigo-600 flex items-center gap-2">
-	      <i data-feather="info"></i> About
-	    </a>
-	    <a href="#contact" class="hover:text-indigo-600 flex items-center gap-2">
-	      <i data-feather="mail"></i> Contact
-	    </a>
-	    <button onclick="openSearch()" class="text-indigo-600 font-semibold text-left flex items-center gap-2">
-	      <i data-feather="search"></i> Search
-	    </button>
-	    <button class="flex items-center gap-2 bg-indigo-600 text-white px-5 py-2 rounded-xl hover:bg-indigo-700 w-full">
-	      <i data-feather="user"></i> Account
-	    </button>
-	  </div>
-
-	</div>
-
+    <!-- Mobile hamburger -->
+    <button id="hamburgerBtn" onclick="toggleNav()" class="md:hidden p-2 rounded-lg" style="background:none;border:none;cursor:pointer">
+      <svg id="iconMenu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="iconClose" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <!-- Mobile nav drawer -->
+  <div id="mobileNav">
+    <a href="index.html" onclick="toggleNav()">Home</a>
+    <a href="index.html#properties" onclick="toggleNav()">Properties</a>
+    <a href="index.html#about" onclick="toggleNav()">About</a>
+    <a href="index.html#contact" onclick="toggleNav()">Contact</a>
+    <button class="nav-account mt-2" onclick="window.location.href='login.html'" style="text-align:center">Account</button>
+  </div>
 </header>
 
-<section class="max-w-7xl mx-auto px-6 py-24">
+<!-- ══════════ MAIN ══════════ -->
+<main style="padding-top:72px">
 
-	<div class="grid lg:grid-cols-3 gap-12">
+  <!-- ── HERO GALLERY ── -->
+  <div class="fade-in" style="background:#1a1a2e;position:relative">
+    <img id="heroImg"
+      src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=80"
+      alt="Luxury Modern Villa main photo"/>
+    <!-- overlay gradient -->
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(26,26,46,.55) 0%,transparent 60%);pointer-events:none"></div>
+    <!-- Photo count badge -->
+    <div style="position:absolute;bottom:1rem;right:1.25rem;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:.3rem .75rem;font-size:.8rem;font-weight:500;display:flex;align-items:center;gap:6px">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      4 Photos
+    </div>
+    <!-- Expand icon -->
+    <button onclick="openLightbox(document.getElementById('heroImg').src)"
+      style="position:absolute;bottom:1rem;left:1.25rem;background:rgba(0,0,0,.5);border:none;color:#fff;border-radius:8px;padding:.3rem .75rem;cursor:pointer;font-size:.8rem;display:flex;align-items:center;gap:6px">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      Expand
+    </button>
+  </div>
 
-	<!-- LEFT CONTENT -->
-	<div class="lg:col-span-2">
+  <!-- Thumbnails -->
+  <div style="background:#1a1a2e;padding:.75rem 1.5rem 1rem">
+    <div class="fade-in-2" style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem">
+      <img class="thumb active" onclick="setMainImg(this)"
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="View 1"/>
+      <img class="thumb" onclick="setMainImg(this)"
+        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="View 2"/>
+      <img class="thumb" onclick="setMainImg(this)"
+        src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80" alt="View 3"/>
+      <img class="thumb" onclick="setMainImg(this)"
+        src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80" alt="View 4"/>
+    </div>
+  </div>
 
-	<!-- IMAGE GALLERY -->
-	<div class="mb-6">
+  <!-- ── CONTENT AREA ── -->
+  <div style="max-width:1280px;margin:0 auto;padding:2rem 1.25rem 4rem">
+    <div style="display:grid;grid-template-columns:1fr;gap:2rem" class="lg:grid-cols-[1fr_360px]" id="mainGrid">
 
-	<div class="rounded-2xl overflow-hidden shadow-lg">
-	<img id="mainImage"
-	src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
-	class="w-full h-[420px] object-cover">
-	</div>
+      <!-- ════ LEFT COLUMN ════ -->
+      <div class="fade-in-3">
 
-	<div class="grid grid-cols-4 gap-3 mt-4">
+        <!-- Breadcrumb + back -->
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap">
+          <a href="index.html" class="back-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to listings
+          </a>
+          <span style="color:#9ca3af;font-size:.8rem">Properties / Kigali / Villa</span>
+        </div>
 
-	<img onclick="changeImage(this)"
-	src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
-	class="cursor-pointer rounded-lg h-24 object-cover">
+        <!-- Title row -->
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.6rem">
+          <div>
+            <h1 class="display" style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;line-height:1.15;margin-bottom:.4rem">
+              Luxury Modern Villa
+            </h1>
+            <p style="color:#6b7280;font-size:.9rem;display:flex;align-items:center;gap:5px">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Kigali Heights, Rwanda
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+            <span class="status-pill">For Sale</span>
+            <div class="price-badge">
+              <span style="color:#4f46e5;font-size:1.5rem;font-weight:700;font-family:'Playfair Display',serif">$1,200,000</span>
+            </div>
+          </div>
+        </div>
 
-	<img onclick="changeImage(this)"
-	src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
-	class="cursor-pointer rounded-lg h-24 object-cover">
+        <!-- Rating / views row -->
+        <div style="display:flex;align-items:center;gap:1.25rem;margin-bottom:1.75rem;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:4px;color:#f59e0b;font-size:.85rem">
+            ★★★★★ <span style="color:#6b7280;margin-left:4px">4.9 (38 reviews)</span>
+          </div>
+          <span style="color:#d1d5db">|</span>
+          <span style="font-size:.82rem;color:#6b7280;display:flex;align-items:center;gap:4px">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            1,240 views this week
+          </span>
+          <span style="color:#d1d5db">|</span>
+          <span style="font-size:.82rem;color:#22c55e;font-weight:500">✓ Verified Listing</span>
+        </div>
 
-	<img onclick="changeImage(this)"
-	src="https://images.unsplash.com/photo-1568605114967-8130f3a36994"
-	class="cursor-pointer rounded-lg h-24 object-cover">
+        <!-- ── KEY FEATURES ── -->
+        <div class="sec-title">Key Features</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem;margin-bottom:2rem">
+          <div class="chip">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            6 Bedrooms
+          </div>
+          <div class="chip">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
+            5 Bathrooms
+          </div>
+          <div class="chip">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/></svg>
+            3 Garage
+          </div>
+          <div class="chip">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2z"/><path d="M7 7h.01"/></svg>
+            5 Toilets
+          </div>
+          <div class="chip">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            2 Kitchens
+          </div>
+          <div class="chip">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            450 m²
+          </div>
+          <div class="chip">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><line x1="12" y1="12" x2="12" y2="16"/></svg>
+            3 Floors
+          </div>
+          <div class="chip">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Staff Room
+          </div>
+        </div>
 
-	<img onclick="changeImage(this)"
-	src="https://images.unsplash.com/photo-1570129477492-45c003edd2be"
-	class="cursor-pointer rounded-lg h-24 object-cover">
+        <!-- ── DESCRIPTION ── -->
+        <div class="sec-title">Property Description</div>
+        <div style="color:#4b5563;line-height:1.85;font-size:.9rem;margin-bottom:2rem">
+          <p style="margin-bottom:.85rem">
+            This exceptionally crafted villa represents the pinnacle of modern luxury living in Kigali. With sweeping views of the lush Rwandan hills, every detail has been considered — from the imported Italian marble flooring to the bespoke kitchen cabinetry.
+          </p>
+          <p style="margin-bottom:.85rem">
+            The open-plan ground floor flows seamlessly from a chef's kitchen with double island and premium appliances, through a dramatic double-height dining space, into the landscaped garden and pool terrace. Six generously proportioned en-suite bedrooms — including a master retreat with private balcony, dressing room, and spa bath — offer uncompromised comfort.
+          </p>
+          <p>
+            Additional features include a fully equipped home cinema, a dedicated staff suite, smart-home automation throughout, 24/7 gated security, and a triple garage with EV charging. Available for immediate transfer of title.
+          </p>
+        </div>
 
-	</div>
+        <!-- ── PROPERTY DETAILS TABLE ── -->
+        <div class="sec-title">Property Details</div>
+        <div style="background:#fff;border-radius:16px;padding:1rem 1.25rem;border:1px solid #e8e4f0;margin-bottom:2rem">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 2rem">
+            <div>
+              <div class="detail-row"><span class="detail-label">Property Type</span><span class="detail-val">Villa</span></div>
+              <div class="detail-row"><span class="detail-label">Status</span><span class="detail-val" style="color:#059669">For Sale</span></div>
+              <div class="detail-row"><span class="detail-label">Bedrooms</span><span class="detail-val">6</span></div>
+              <div class="detail-row"><span class="detail-label">Bathrooms</span><span class="detail-val">5</span></div>
+              <div class="detail-row"><span class="detail-label">Toilets (WC)</span><span class="detail-val">5</span></div>
+              <div class="detail-row"><span class="detail-label">Kitchens</span><span class="detail-val">2</span></div>
+            </div>
+            <div>
+              <div class="detail-row"><span class="detail-label">Garage</span><span class="detail-val">3 Cars</span></div>
+              <div class="detail-row"><span class="detail-label">Living Area</span><span class="detail-val">450 m²</span></div>
+              <div class="detail-row"><span class="detail-label">Plot Size</span><span class="detail-val">1,200 m²</span></div>
+              <div class="detail-row"><span class="detail-label">Year Built</span><span class="detail-val">2022</span></div>
+              <div class="detail-row"><span class="detail-label">Floors</span><span class="detail-val">3</span></div>
+              <div class="detail-row"><span class="detail-label">Furnishing</span><span class="detail-val">Fully Furnished</span></div>
+            </div>
+          </div>
+        </div>
 
-	</div>
+        <!-- ── AMENITIES ── -->
+        <div class="sec-title">Amenities & Features</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:.65rem;margin-bottom:2rem">
 
-	<!-- PROPERTY TITLE -->
-	<div class="flex justify-between items-start mb-4">
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Swimming Pool
+          </div>
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Wi-Fi
+          </div>
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Home Cinema
+          </div>
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            Chef Kitchen
+          </div>
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            24/7 Security
+          </div>
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Smart Home
+          </div>
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Staff Suite
+          </div>
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            EV Charging
+          </div>
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Garden
+          </div>
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 7 13 17 8 12 1 19"/><polyline points="17 7 23 7 23 13"/></svg>
+            Gym / Fitness
+          </div>
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/></svg>
+            Storage Room
+          </div>
+          <div class="amenity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            Solar Power
+          </div>
+        </div>
 
-	<div>
-	<h1 class="text-3xl font-bold mb-1">
-	Luxury Modern Villa
-	</h1>
+        <!-- ── FLOOR PLAN / MAP placeholder ── -->
+        <div class="sec-title">Location</div>
+        <div style="border-radius:16px;overflow:hidden;border:1px solid #e8e4f0;height:280px;background:#e8e4f0;display:flex;align-items:center;justify-content:center;margin-bottom:2rem;position:relative">
+          <iframe
+            src="https://maps.google.com/maps?q=kigali+heights+rwanda&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            style="width:100%;height:100%;border:0"
+            allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
 
-	<p class="text-gray-500 flex items-center gap-2">
-	<i data-feather="map-pin"></i>
-	Kigali, Rwanda
-	</p>
-	</div>
+        <!-- ── SIMILAR PROPERTIES (mobile: shown inline) ── -->
+        <div class="sec-title">Similar Properties</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem">
 
-	<span class="bg-green-500 text-white px-4 py-1 rounded-lg text-sm">
-	For Sale
-	</span>
+          <div style="background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e8e4f0;cursor:pointer" onclick="window.location.href='view-single-property.html'">
+            <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=500&q=70"
+              style="width:100%;height:160px;object-fit:cover" loading="lazy" alt="Family House"/>
+            <div style="padding:.9rem 1rem">
+              <p style="font-weight:600;font-size:.9rem;margin-bottom:.2rem">Luxury Family House</p>
+              <p style="color:#6b7280;font-size:.78rem;margin-bottom:.5rem">Kigali, Rwanda</p>
+              <p style="color:#4f46e5;font-weight:700;font-size:.95rem">$420,000</p>
+            </div>
+          </div>
 
-	</div>
+          <div style="background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e8e4f0;cursor:pointer">
+            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=500&q=70"
+              style="width:100%;height:160px;object-fit:cover" loading="lazy" alt="Modern Home"/>
+            <div style="padding:.9rem 1rem">
+              <p style="font-weight:600;font-size:.9rem;margin-bottom:.2rem">Modern Hillside Home</p>
+              <p style="color:#6b7280;font-size:.78rem;margin-bottom:.5rem">Nyarutarama, Kigali</p>
+              <p style="color:#4f46e5;font-weight:700;font-size:.95rem">$680,000</p>
+            </div>
+          </div>
 
-	<p class="text-indigo-600 text-2xl font-bold mb-8">
-	$1,200,000
-	</p>
+        </div>
 
-	<!-- PROPERTY FEATURES -->
-	<div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
-
-	<div class="flex items-center gap-2">
-	<i data-feather="bed"></i>
-	<span>6 Bedrooms</span>
-	</div>
-
-	<div class="flex items-center gap-2">
-	<i data-feather="droplet"></i>
-	<span>5 Bathrooms</span>
-	</div>
-
-	<div class="flex items-center gap-2">
-	<i data-feather="truck"></i>
-	<span>2 Garage</span>
-	</div>
-
-	<div class="flex items-center gap-2">
-	<i data-feather="maximize"></i>
-	<span>450 m²</span>
-	</div>
-
-	</div>
-
-	<!-- DESCRIPTION -->
-	<h3 class="text-xl font-semibold mb-4">
-	Property Description
-	</h3>
-
-	<p class="text-gray-600 leading-relaxed mb-10">
-
-	This luxurious villa offers spacious living spaces with modern
-	architecture and premium finishes. Located in one of the best
-	neighborhoods in Kigali, the property includes a large garden,
-	private swimming pool, and secure parking.
-
-	Perfect for families looking for comfort and luxury lifestyle.
-
-	</p>
-
-	<!-- PROPERTY DETAILS -->
-	<h3 class="text-xl font-semibold mb-4">
-	Property Details
-	</h3>
-
-	<div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-sm text-gray-700">
-
-	<div>Property Type: Villa</div>
-	<div>Year Built: 2022</div>
-	<div>Floors: 3</div>
-	<div>Parking: 3 Cars</div>
-	<div>Internet: Available</div>
-	<div>Security: 24/7</div>
-
-	</div>
-
-	<!-- MAP -->
-	<!-- <h3 class="text-xl font-semibold mt-10 mb-4">
-	Location
-	</h3> -->
-
-	<!-- <div class="rounded-xl overflow-hidden shadow">
-
-	<iframe
-	class="w-full h-80"
-	src="https://maps.google.com/maps?q=kigali&t=&z=13&ie=UTF8&iwloc=&output=embed">
-	</iframe>
-
-	</div> -->
-
-	</div>
+      </div>
+      <!-- end left -->
 
 
-	<!-- RIGHT SIDEBAR -->
-	<div>
+      <!-- ════ RIGHT SIDEBAR ════ -->
+      <div>
+        <div class="agent-card">
 
-	<div class="bg-white shadow-xl rounded-2xl p-6 sticky top-28">
+          <!-- Price (repeated sticky) -->
+          <div style="text-align:center;padding-bottom:1.25rem;border-bottom:1px solid #f0edf8;margin-bottom:1.25rem">
+            <p style="font-size:.78rem;color:#9ca3af;margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.05em">Asking Price</p>
+            <p class="display" style="font-size:1.75rem;font-weight:700;color:#4f46e5">$1,200,000</p>
+            <span class="status-pill" style="margin-top:.3rem;display:inline-block">For Sale</span>
+          </div>
 
-	<h3 class="text-xl font-semibold mb-6">
-	Contact Agent
-	</h3>
+          <!-- Agent info -->
+          <div style="display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem">
+            <div class="agent-avatar">JD</div>
+            <div>
+              <p style="font-weight:600;font-size:.95rem">John Doe</p>
+              <p style="font-size:.78rem;color:#6b7280">Senior Real Estate Agent</p>
+              <div style="display:flex;align-items:center;gap:3px;color:#f59e0b;font-size:.75rem;margin-top:2px">
+                ★★★★★ <span style="color:#6b7280;margin-left:4px">4.9 / 5</span>
+              </div>
+            </div>
+          </div>
 
-	<div class="flex items-center gap-4 mb-4">
+          <!-- Contact details -->
+          <div style="background:#f8f7fb;border-radius:12px;padding:.9rem 1rem;margin-bottom:1.1rem;space-y:.6rem">
+            <div style="display:flex;align-items:center;gap:.6rem;font-size:.85rem;margin-bottom:.55rem">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.56 3.41 2 2 0 0 1 3.53 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +250 788 000 000
+            </div>
+            <div style="display:flex;align-items:center;gap:.6rem;font-size:.85rem;margin-bottom:.55rem">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              agent@primeestate.com
+            </div>
+            <div style="display:flex;align-items:center;gap:.6rem;font-size:.85rem">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Kigali Heights Office
+            </div>
+          </div>
 
-	<img
-	src="./images/profile.png"
-	class="w-12 h-12 rounded-full">
+          <!-- Message form -->
+          <div style="margin-bottom:1rem">
+            <input id="msgName" placeholder="Your name"
+              style="width:100%;border:1px solid #e5e7eb;border-radius:10px;padding:.65rem .9rem;font-size:.85rem;margin-bottom:.5rem;font-family:'Poppins',sans-serif;outline:none"
+              onfocus="this.style.borderColor='#4f46e5'" onblur="this.style.borderColor='#e5e7eb'"/>
+            <input id="msgPhone" placeholder="Your phone / WhatsApp"
+              style="width:100%;border:1px solid #e5e7eb;border-radius:10px;padding:.65rem .9rem;font-size:.85rem;margin-bottom:.5rem;font-family:'Poppins',sans-serif;outline:none"
+              onfocus="this.style.borderColor='#4f46e5'" onblur="this.style.borderColor='#e5e7eb'"/>
+            <textarea id="msgText" rows="3" placeholder="I'm interested in this property..."
+              style="width:100%;border:1px solid #e5e7eb;border-radius:10px;padding:.65rem .9rem;font-size:.85rem;resize:none;font-family:'Poppins',sans-serif;outline:none"
+              onfocus="this.style.borderColor='#4f46e5'" onblur="this.style.borderColor='#e5e7eb'"></textarea>
+          </div>
 
-	<div>
-	<p class="font-semibold">John Doe</p>
-	<p class="text-sm text-gray-500">Real Estate Agent</p>
-	</div>
+          <button class="btn-primary" onclick="sendMessage()" style="margin-bottom:.6rem">Send Message</button>
+          <button class="btn-outline" onclick="openWhatsApp()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.138.565 4.14 1.545 5.87L0 24l6.321-1.52A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.37l-.36-.214-3.726.896.924-3.624-.236-.373A9.77 9.77 0 0 1 2.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+            WhatsApp Agent
+          </button>
 
-	</div>
+          <!-- Trust badges -->
+          <div style="display:flex;justify-content:center;gap:1rem;margin-top:1.1rem;padding-top:1rem;border-top:1px solid #f0edf8">
+            <div style="text-align:center;font-size:.7rem;color:#9ca3af">
+              <div style="font-size:1rem;margin-bottom:2px">🔒</div>Secure
+            </div>
+            <div style="text-align:center;font-size:.7rem;color:#9ca3af">
+              <div style="font-size:1rem;margin-bottom:2px">✅</div>Verified
+            </div>
+            <div style="text-align:center;font-size:.7rem;color:#9ca3af">
+              <div style="font-size:1rem;margin-bottom:2px">⚡</div>Fast Reply
+            </div>
+            <div style="text-align:center;font-size:.7rem;color:#9ca3af">
+              <div style="font-size:1rem;margin-bottom:2px">🏆</div>Top Agent
+            </div>
+          </div>
 
-	<div class="space-y-3 text-sm mb-6">
+        </div>
+      </div>
+      <!-- end sidebar -->
 
-	<p class="flex items-center gap-2">
-	<i data-feather="phone"></i>
-	+250 788 000 000
-	</p>
+    </div>
+  </div>
+</main>
 
-	<p class="flex items-center gap-2">
-	<i data-feather="mail"></i>
-	agent@primeestate.com
-	</p>
-
-	</div>
-
-	<button class="w-full bg-indigo-600 text-white py-3 rounded-xl hover:bg-indigo-700">
-	Send Message
-	</button>
-
-	<button class="w-full border mt-3 py-3 rounded-xl hover:bg-gray-100">
-	WhatsApp Agent
-	</button>
-
-	</div>
-
-	</div>
-
-	</div>
-
-</section>
-
-<!-- FOOTER -->
-<footer class="bg-gray-900 text-gray-300 pt-16 pb-10">
-
-<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
-
-<div>
-<h3 class="text-xl font-semibold text-white mb-4">PrimeEstate</h3>
-<p class="text-gray-400">The modern platform to buy, sell, and rent premium properties worldwide.</p>
+<!-- ══════════ LIGHTBOX ══════════ -->
+<div id="lightbox" onclick="closeLightbox(event)">
+  <img id="lightboxImg" src="" alt="Property photo"/>
+  <button onclick="closeLightboxBtn()">✕</button>
 </div>
 
-<div>
-<h4 class="text-white font-semibold mb-4">Company</h4>
-<ul class="space-y-2">
-<li>About</li>
-<li>Careers</li>
-<li>Blog</li>
-</ul>
-</div>
-
-<div>
-<h4 class="text-white font-semibold mb-4">Services</h4>
-<ul class="space-y-2">
-<li>Buy Property</li>
-<li>Sell Property</li>
-<li>Rent Property</li>
-</ul>
-</div>
-
-<div>
-<h4 class="text-white font-semibold mb-4">Contact</h4>
-<ul class="space-y-2">
-<li>Email: support@primeestate.com</li>
-<li>Phone: +250 700 000 000</li>
-<li>Kigali, Rwanda</li>
-</ul>
-</div>
-
-</div>
-
-<p class="text-center text-gray-500 mt-12">© 2026 PrimeEstate. All rights reserved.</p>
-
+<!-- ══════════ FOOTER ══════════ -->
+<footer style="background:#111827;color:#9ca3af;padding:3rem 1.5rem 1.5rem">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;margin-bottom:2rem">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;margin-bottom:.75rem">PrimeEstate</h3>
+      <p style="font-size:.82rem;line-height:1.7">The modern platform to buy, sell, and rent premium properties worldwide.</p>
+    </div>
+    <div>
+      <h4 style="color:#fff;font-size:.85rem;font-weight:600;margin-bottom:.75rem">Company</h4>
+      <ul style="list-style:none;font-size:.82rem;line-height:2">
+        <li><a href="#" style="color:#9ca3af;text-decoration:none">About</a></li>
+        <li><a href="#" style="color:#9ca3af;text-decoration:none">Careers</a></li>
+        <li><a href="#" style="color:#9ca3af;text-decoration:none">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color:#fff;font-size:.85rem;font-weight:600;margin-bottom:.75rem">Services</h4>
+      <ul style="list-style:none;font-size:.82rem;line-height:2">
+        <li><a href="#" style="color:#9ca3af;text-decoration:none">Buy Property</a></li>
+        <li><a href="#" style="color:#9ca3af;text-decoration:none">Sell Property</a></li>
+        <li><a href="#" style="color:#9ca3af;text-decoration:none">Rent Property</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="color:#fff;font-size:.85rem;font-weight:600;margin-bottom:.75rem">Contact</h4>
+      <ul style="list-style:none;font-size:.82rem;line-height:2">
+        <li>support@primeestate.com</li>
+        <li>+250 700 000 000</li>
+        <li>Kigali, Rwanda</li>
+      </ul>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:.78rem;border-top:1px solid #1f2937;padding-top:1.25rem">© 2026 PrimeEstate. All rights reserved.</p>
 </footer>
 
 <script>
+/* ── Thumbnail switcher ── */
+function setMainImg(thumb) {
+  const hero = document.getElementById('heroImg');
+  hero.style.opacity = '0';
+  setTimeout(() => {
+    hero.src = thumb.src.replace('w=600','w=1400');
+    hero.style.opacity = '1';
+  }, 200);
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
 
-	function changeImage(img){
+/* ── Lightbox ── */
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (e.target === document.getElementById('lightbox')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+function closeLightboxBtn() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.thumb').forEach(t => {
+  t.addEventListener('dblclick', () => openLightbox(t.src.replace('w=600','w=1400')));
+});
+document.getElementById('heroImg').addEventListener('click', function() {
+  openLightbox(this.src);
+});
 
-		document.getElementById("mainImage").src = img.src
+/* ── Mobile nav ── */
+function toggleNav() {
+  const nav   = document.getElementById('mobileNav');
+  const open  = nav.classList.toggle('open');
+  document.getElementById('iconMenu').style.display  = open ? 'none'  : 'block';
+  document.getElementById('iconClose').style.display = open ? 'block' : 'none';
+}
 
-	}
+/* ── Two-column layout on large screens ── */
+function applyGrid() {
+  const grid = document.getElementById('mainGrid');
+  if (window.innerWidth >= 1024) {
+    grid.style.gridTemplateColumns = '1fr 360px';
+  } else {
+    grid.style.gridTemplateColumns = '1fr';
+  }
+}
+applyGrid();
+window.addEventListener('resize', applyGrid);
 
-	feather.replace()
+/* ── Send message ── */
+function sendMessage() {
+  const name  = document.getElementById('msgName').value.trim();
+  const phone = document.getElementById('msgPhone').value.trim();
+  const msg   = document.getElementById('msgText').value.trim();
+  if (!name || !msg) { alert('Please fill in your name and message.'); return; }
+  alert(`Thanks ${name}! Your message has been sent to the agent. They'll contact you shortly.`);
+  document.getElementById('msgName').value  = '';
+  document.getElementById('msgPhone').value = '';
+  document.getElementById('msgText').value  = '';
+}
 
+/* ── WhatsApp ── */
+function openWhatsApp() {
+  const msg = encodeURIComponent("Hi, I'm interested in the Luxury Modern Villa listed on PrimeEstate at $1,200,000. Could you share more details?");
+  window.open('https://wa.me/250788000000?text=' + msg, '_blank');
+}
+
+/* ── Escape closes lightbox ── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
 </script>
-
 </body>
 </html>
