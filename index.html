@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="refresh" content="3">
 <title>PrimeEstate | Buy & Rent Properties</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/feather-icons"></script>
@@ -14,7 +15,7 @@
 
   /* Fade-up animation */
   .fade-up { opacity: 0; transform: translateY(40px); transition: all .9s; }
-  .fade-up.show { opacity: 1; transform: translateY(0); }
+  .fade-up.show { opacity: 1; fctransform: translateY(0); }
 
   /* Property card image zoom */
   .property-card:hover img { transform: scale(1.05); }
@@ -196,11 +197,11 @@
         <option>Rent</option>
       </select>
       <select class="border p-3 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-indigo-400">
-        <option>Bedrooms</option>
+        <option>Beds</option>
         <option>1</option><option>2</option><option>3</option><option>4+</option>
       </select>
       <select class="border p-3 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-indigo-400">
-        <option>Bathrooms</option>
+        <option>Bathss</option>
         <option>1</option><option>2</option><option>3+</option>
       </select>
     </div>
@@ -233,7 +234,7 @@
   <div id="hero-content" class="relative w-full max-w-7xl mx-auto px-5 sm:px-8 py-20 pt-32">
     <div class="fade-up max-w-xl">
       <p class="text-indigo-300 font-medium uppercase tracking-widest text-xs sm:text-sm mb-3">Premium Real Estate</p>
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-5">
+      <h1 class="text-3xl sm:text-3xl md:text-3xl font-bold leading-tight mb-5">
         Find Your Perfect Property
       </h1>
       <p class="text-base sm:text-lg opacity-90 mb-8 leading-relaxed">
@@ -252,10 +253,10 @@
     </div>
 
     <!-- Stat pills — hidden on tiny screens -->
-    <div class="hidden sm:flex gap-4 mt-12 flex-wrap">
+    <!-- <div class="flex gap-4 mt-12 flex-wrap">
       <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-5 py-3 text-center">
         <div class="text-2xl font-bold">1,200+</div>
-        <div class="text-xs opacity-70 mt-0.5">Properties</div>
+        <div class="text-xs opacity-70 mt-0.5 ">Properties</div>
       </div>
       <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-5 py-3 text-center">
         <div class="text-2xl font-bold">850+</div>
@@ -265,6 +266,43 @@
         <div class="text-2xl font-bold">15+</div>
         <div class="text-xs opacity-70 mt-0.5">Years Experience</div>
       </div>
+    </div> -->
+    <br>
+    <div class="grid grid-cols-3 sm:flex sm:flex-wrap sm:justify-center gap-2 sm:gap-4 mt-10 sm:mt-16">
+      
+      <!-- Card -->
+      <div class="bg-white/10 backdrop-blur-md border border-white/20 
+                  rounded-xl sm:rounded-2xl 
+                  px-3 py-2 sm:px-6 sm:py-4 
+                  text-center 
+                  hover:scale-105 transition duration-300">
+
+        <div class="text-base sm:text-2xl font-bold">1,200+</div>
+        <div class="text-[10px] sm:text-xs opacity-70 mt-1">Properties</div>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white/10 backdrop-blur-md border border-white/20 
+                  rounded-xl sm:rounded-2xl 
+                  px-3 py-2 sm:px-6 sm:py-4 
+                  text-center 
+                  hover:scale-105 transition duration-300">
+
+        <div class="text-base sm:text-2xl font-bold">850+</div>
+        <div class="text-[10px] sm:text-xs opacity-70 mt-1">Happy Clients</div>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white/10 backdrop-blur-md border border-white/20 
+                  rounded-xl sm:rounded-2xl 
+                  px-3 py-2 sm:px-6 sm:py-4 
+                  text-center 
+                  hover:scale-105 transition duration-300">
+
+        <div class="text-base sm:text-2xl font-bold">15+</div>
+        <div class="text-[10px] sm:text-xs opacity-70 mt-1">Years Experience</div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -304,12 +342,13 @@
           <i data-feather="map-pin" class="w-3 h-3"></i> Kigali, Rwanda
         </p>
         <p class="text-indigo-600 font-bold text-lg mb-4">$420,000</p>
-        <div class="prop-details grid grid-cols-2 sm:grid-cols-4 text-xs sm:text-sm text-gray-600 gap-2">
-          <span class="flex items-center gap-1">🛏 4 Beds</span>
+        <div class="prop-details grid grid-cols-2 sm:grid-cols-4 text-xs sm:text-xs text-gray-600 gap-2">
+          <span class="flex items-center gap-1">🛏 4 Bed</span>
           <span class="flex items-center gap-1">🛁 3 Baths</span>
-          <span class="flex items-center gap-1">🚽 3 WC</span>
-          <span class="flex items-center gap-1">🚗 2 Garage</span>
+          <span class="flex items-center gap-1">🚽 3 Toilet</span>
+          <span class="flex items-center gap-1">🚗 2 Parking</span>
         </div>
+        <a href="#" class="text-xs text-blue-500 text-center mx-auto" onclick="window.location.href='view-single-property.html'">More +</a>
         <button class="mt-5 w-full bg-indigo-600 text-white py-2.5 rounded-lg hover:bg-indigo-700 transition text-sm font-medium">
           View Details
         </button>
@@ -326,15 +365,16 @@
       <div class="p-5 sm:p-6">
         <h3 class="text-lg sm:text-xl font-semibold">Modern Apartment</h3>
         <p class="text-gray-500 text-sm mb-3 flex items-center gap-1">
-          <i data-feather="map-pin" class="w-3 h-3"></i> Dubai Marina
+          <i data-feather="map-pin" class="w-3 h-3"></i> Nyarutarama
         </p>
         <p class="text-indigo-600 font-bold text-lg mb-4">$2,200 / month</p>
-        <div class="prop-details grid grid-cols-2 sm:grid-cols-4 text-xs sm:text-sm text-gray-600 gap-2">
-          <span>🛏 2 Beds</span>
+        <div class="prop-details grid grid-cols-2 sm:grid-cols-4 text-xs sm:text-xs text-gray-600 gap-2">
+          <span>🛏 2 Bed</span>
           <span>🛁 2 Baths</span>
-          <span>🚽 2 WC</span>
-          <span>🚗 1 Garage</span>
+          <span>🚽 2 Toilet</span>
+          <span>🚗 1 Parking</span>
         </div>
+        <a href="#" class="text-xs text-blue-500 text-center mx-auto" onclick="window.location.href='view-single-property.html'">More +</a>
         <button class="mt-5 w-full bg-indigo-600 text-white py-2.5 rounded-lg hover:bg-indigo-700 transition text-sm font-medium">
           View Details
         </button>
@@ -351,15 +391,16 @@
       <div class="p-5 sm:p-6">
         <h3 class="text-lg sm:text-xl font-semibold">Luxury Modern Villa</h3>
         <p class="text-gray-500 text-sm mb-3 flex items-center gap-1">
-          <i data-feather="map-pin" class="w-3 h-3"></i> Los Angeles
+          <i data-feather="map-pin" class="w-3 h-3"></i> Kibagabaga
         </p>
         <p class="text-indigo-600 font-bold text-lg mb-4">$1,200,000</p>
-        <div class="prop-details grid grid-cols-2 sm:grid-cols-4 text-xs sm:text-sm text-gray-600 gap-2">
-          <span>🛏 6 Beds</span>
+        <div class="prop-details grid grid-cols-2 sm:grid-cols-4 text-xs sm:text-xs text-gray-600 gap-2">
+          <span>🛏 6 Bed</span>
           <span>🛁 5 Baths</span>
-          <span>🚽 5 WC</span>
-          <span>🚗 3 Garage</span>
+          <span>🚽 5 Toilet</span>
+          <span>🚗 3 Parking</span>
         </div>
+        <a href="#" class="text-xs text-blue-500 text-center mx-auto" onclick="window.location.href='view-single-property.html'">More +</a>
         <button onclick="window.location.href='view-single-property.html'"
           class="mt-5 w-full bg-indigo-600 text-white py-2.5 rounded-lg hover:bg-indigo-700 transition text-sm font-medium">
           View Details
@@ -444,7 +485,7 @@
         <div class="flex justify-center mb-3 text-gray-700">
           <i data-feather="truck" class="w-10 h-10 sm:w-12 sm:h-12"></i>
         </div>
-        <h6 class="font-semibold text-sm sm:text-base mb-1">Garage</h6>
+        <h6 class="font-semibold text-sm sm:text-base mb-1">Parking</h6>
         <span class="text-gray-500 text-xs sm:text-sm">123 Properties</span>
       </a>
 
