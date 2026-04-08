@@ -1,0 +1,88 @@
+* { box-sizing: border-box; }
+  body { font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+  /* Fade-up animation */
+  .fade-up { opacity: 0; transform: translateY(40px); transition: all .9s; }
+  .fade-up.show { opacity: 1; fctransform: translateY(0); }
+
+  /* Property card image zoom */
+  .property-card:hover img { transform: scale(1.05); }
+
+  /* Search modal animation */
+  #searchBox {
+    transition: transform .25s ease, opacity .25s ease;
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  /* ── HERO ── */
+  #hero-section {
+    min-height: 100svh; /* uses small viewport height on mobile (avoids address bar) */
+  }
+
+  /* ── MOBILE: stack hero text nicely ── */
+  @media (max-width: 767px) {
+    #hero-content h1  { font-size: 2rem; line-height: 1.2; }
+    #hero-content p   { font-size: 0.95rem; }
+  }
+
+  /* ── PROPERTY GRID ── */
+  /* On very small screens: single column */
+  @media (max-width: 639px) {
+    #propertyGrid { grid-template-columns: 1fr !important; }
+  }
+  /* sm–md: 2 columns */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #propertyGrid { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+
+  /* ── PROPERTY CARD details: 2-col on mobile ── */
+  @media (max-width: 400px) {
+    .prop-details { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+
+  /* ── PROPERTY TYPES GRID ── */
+  /* Prevent icon+text overflow inside small cards */
+  .type-card i { width: 2.5rem !important; height: 2.5rem !important; }
+  @media (max-width: 399px) {
+    .type-card { padding: 1rem !important; }
+    .type-card span { font-size: 0.7rem; }
+  }
+
+  /* ── FILTER TABS: wrap on mobile ── */
+  .tab-wrap { flex-wrap: wrap; }
+  .tab-btn  { white-space: nowrap; }
+
+  /* ── SEARCH MODAL ── */
+  @media (max-width: 639px) {
+    #searchModal .modal-inner { padding: 1.5rem 1rem; }
+    #searchModal .modal-grid  { grid-template-columns: 1fr !important; }
+  }
+
+  /* ── CONTACT FORM INPUTS ── */
+  #contact input,
+  #contact textarea { width: 100%; }
+
+  /* ── FOOTER: single col on mobile ── */
+  @media (max-width: 639px) {
+    .footer-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+  }
+
+  /* ── ABOUT IMAGE: don't overflow on mobile ── */
+  #about img { width: 100%; max-width: 100%; height: auto; }
+
+  /* ── HEADER HEIGHT ── */
+  @media (max-width: 767px) {
+    header .inner-header { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+  }
+
+  /* ── SMOOTH SCROLL ── */
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+  /* ── TOUCH TARGETS: min 44px ── */
+  nav a, .tab-btn, #contact button { min-height: 44px; }
+
+  /* ── HERO CTA button full-width on mobile ── */
+  @media (max-width: 480px) {
+    #hero-cta { width: 100%; text-align: center; }
+  }
