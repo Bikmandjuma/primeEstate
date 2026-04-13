@@ -7,6 +7,17 @@
 
   /* Property card image zoom */
   .property-card:hover img { transform: scale(1.05); }
+  #properties{
+    margin-top: -5%;
+  }
+
+  #Property-Types{
+    margin-top: -7%;
+  }
+
+  #propertyGrid{
+    margin-top: -50px;
+  }
 
   /* Search modal animation */
   #searchBox {
@@ -62,6 +73,9 @@
   /* ── CONTACT FORM INPUTS ── */
   #contact input,
   #contact textarea { width: 100%; }
+  #contact{
+    margin-top: -5%;
+  }
 
   /* ── FOOTER: single col on mobile ── */
   @media (max-width: 639px) {
@@ -69,6 +83,9 @@
   }
 
   /* ── ABOUT IMAGE: don't overflow on mobile ── */
+  #about{
+    margin-top: -10%;
+  }
   #about img { width: 100%; max-width: 100%; height: auto; }
 
   /* ── HEADER HEIGHT ── */
@@ -86,3 +103,4 @@
   @media (max-width: 480px) {
     #hero-cta { width: 100%; text-align: center; }
   }
+
